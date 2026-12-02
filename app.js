@@ -15,6 +15,7 @@ let NF;
 try { NF = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', useGrouping: 'always' }); }
 catch { NF = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }); }
 const eur = v => NF.format(Math.round((+v || 0) * 100) / 100);
+const menos = v => (Math.round((+v || 0) * 100) ? '−' : '') + eur(v);
 const eur0 = v => eur(v).replace(/,00\s/, ' ');
 const inp = v => (v === '' || v == null || !+v) ? '' : (Math.round(v * 100) / 100).toLocaleString('es-ES', { maximumFractionDigits: 2 });
 const pct = v => (v >= 0 ? '+' : '') + v.toLocaleString('es-ES', { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + ' %';
@@ -256,9 +257,9 @@ function wizRender() {
     <h2>Listo${d.nombre ? ', ' + esc(d.nombre) : ''}</h2>
     <p class="sub">Así queda tu mes normal:</p>
     <div class="kv"><span>Te entra (media)</span><span class="num">${eur(im)}</span></div>
-    <div class="kv"><span>Gastos fijos</span><span class="num">−${eur(f)}</span></div>
-    <div class="kv"><span>Día a día</span><span class="num">−${eur(v)}</span></div>
-    <div class="kv"><span>Ahorro</span><span class="num">−${eur(a)}</span></div>
+    <div class="kv"><span>Gastos fijos</span><span class="num">${menos(f)}</span></div>
+    <div class="kv"><span>Día a día</span><span class="num">${menos(v)}</span></div>
+    <div class="kv"><span>Ahorro</span><span class="num">${menos(a)}</span></div>
     <div class="kv t"><span>Margen libre</span><span class="num ${l < 0 ? 'neg' : 'pos'}">${eur(l)}</span></div>
     <div class="kv" style="margin-top:8px"><span>Tu patrimonio hoy</span><span class="num">${eur(pat)}</span></div>
     <p class="note">${l < 0 ? 'No llega: puedes empezar igualmente y ajustarlo en «Mi plan».' : 'Ese margen es tu colchón para imprevistos.'} Los movimientos automáticos empiezan mañana.</p>`;
@@ -392,9 +393,9 @@ function renderMes() {
       <h2>Las cuentas de ${MESES[+m.slice(5) - 1]}</h2>
       <div class="kv"><span>Nómina${C.pagas == 14 && /-(06|12)$/.test(m) ? ' + paga extra' : ''}</span><span class="num">${eur(ingresoMes(m))}</span></div>
       ${k.ingr.length ? `<div class="kv"><span>Otros ingresos</span><span class="num">+${eur(suma(k.ingr))}</span></div>` : ''}
-      <div class="kv"><span>Gastos fijos</span><span class="num">−${eur(k.fijos)}</span></div>
-      <div class="kv"><span>Ahorro</span><span class="num">−${eur(k.ahorro)}</span></div>
-      <div class="kv"><span>Gastado en el día a día</span><span class="num">−${eur(k.gastado)}</span></div>
+      <div class="kv"><span>Gastos fijos</span><span class="num">${menos(k.fijos)}</span></div>
+      <div class="kv"><span>Ahorro</span><span class="num">${menos(k.ahorro)}</span></div>
+      <div class="kv"><span>Gastado en el día a día</span><span class="num">${menos(k.gastado)}</span></div>
       <div class="kv t"><span>Queda</span><span class="num ${k.queda < 0 ? 'neg' : 'pos'}">${eur(k.queda)}</span></div>
     </div>`;
 }
@@ -544,9 +545,9 @@ function renderPlan() {
   sec.innerHTML = `
     <div class="card"><h2>Tu mes normal</h2>
       <div class="kv"><span>Te entra (media)</span><span class="num">${eur(im)}</span></div>
-      <div class="kv"><span>Gastos fijos</span><span class="num">−${eur(f)}</span></div>
-      <div class="kv"><span>Día a día</span><span class="num">−${eur(v)}</span></div>
-      <div class="kv"><span>Ahorro</span><span class="num">−${eur(a)}</span></div>
+      <div class="kv"><span>Gastos fijos</span><span class="num">${menos(f)}</span></div>
+      <div class="kv"><span>Día a día</span><span class="num">${menos(v)}</span></div>
+      <div class="kv"><span>Ahorro</span><span class="num">${menos(a)}</span></div>
       <div class="kv t"><span>Margen libre</span><span class="num ${l < 0 ? 'neg' : 'pos'}">${eur(l)}</span></div>
       <p class="note">Nómina de ${eur(C.neto)}${C.pagas == 14 ? ` y dos pagas extra de ${eur(C.extra)}` : ''}${C.diaCobro ? `, el día ${C.diaCobro} en ${esc(cuNom(C.cPrin))}` : ''}${C.bruto ? ` · bruto ${eur0(C.bruto)} al año` : ''}.</p>
     </div>
