@@ -31,7 +31,7 @@ try {
         return {
           get: async () => wrap(await F.getDoc(r)),
           set: o => F.setDoc(r, o),
-          onSnapshot: (cb, er) => F.onSnapshot(r, s => cb(wrap(s)), er)
+          onSnapshot: (cb, er) => F.onSnapshot(r, { includeMetadataChanges: true }, s => cb(wrap(s)), er)
         };
       }
     };
