@@ -1,5 +1,5 @@
 /* Guarda la app para abrirla sin conexión. Siempre intenta la versión nueva primero. */
-const CACHE = 'mis-cuentas-v1';
+const CACHE = 'mis-cuentas-completa-v1';
 self.addEventListener('install', e => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {

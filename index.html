@@ -2,74 +2,661 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2096%2096%22%3E%3Crect%20width%3D%2296%22%20height%3D%2296%22%20rx%3D%2226%22%20fill%3D%22%230f3b2c%22/%3E%3Cpath%20d%3D%22M48%2017%20L75%2039%20Q78%2042%2078%2046%20V74%20Q78%2080%2072%2080%20H24%20Q18%2080%2018%2074%20V46%20Q18%2042%2021%2039%20Z%22%20fill%3D%22%231baf7a%22/%3E%3Crect%20x%3D%2230%22%20y%3D%2260%22%20width%3D%229%22%20height%3D%2212%22%20rx%3D%224.5%22%20fill%3D%22%230f3b2c%22/%3E%3Crect%20x%3D%2243.5%22%20y%3D%2252%22%20width%3D%229%22%20height%3D%2220%22%20rx%3D%224.5%22%20fill%3D%22%230f3b2c%22/%3E%3Crect%20x%3D%2257%22%20y%3D%2243%22%20width%3D%229%22%20height%3D%2229%22%20rx%3D%224.5%22%20fill%3D%22%237ff0c4%22/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<meta name="theme-color" content="#0f3b2c">
 <title>Mis cuentas</title>
-<meta name="theme-color" content="#0f3b2c" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0a2a1f" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mis cuentas">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png?v=4">
-<link rel="apple-touch-icon" href="icon-180.png?v=4">
-<link rel="stylesheet" href="app.css?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=5">
+<link rel="stylesheet" href="ella.css?v=5">
 </head>
-<body>
-<div id="boot" class="boot">Cargando…</div>
-
-<div id="auth" class="center" hidden>
-  <div class="card authc">
-    <div class="logo">€</div>
+<body class="fuera">
+<div id="login" class="lgwrap" hidden>
+  <div class="lgcard">
+    <img class="lglogo" src="icon-192.png" alt="">
     <h1>Mis cuentas</h1>
-    <p class="sub">Entra con tu email para tener tus datos en el móvil y en el ordenador.</p>
-    <form id="authF" novalidate>
-      <label class="f">Email<input id="aEmail" type="email" autocomplete="email" required></label>
-      <label class="f">Contraseña<input id="aPass" type="password" autocomplete="current-password" minlength="6" required></label>
-      <p id="aMsg" class="msg" hidden></p>
-      <button class="btn pri wide" id="aGo" type="submit">Entrar</button>
+    <p class="lgsub">Entra con tu email para tener tus datos en el móvil y en el ordenador.</p>
+    <form id="lgForm" novalidate>
+      <label class="f">Email<input id="lgEmail" type="email" autocomplete="email"></label>
+      <label class="f">Contraseña<input id="lgPass" type="password" autocomplete="current-password" minlength="6"></label>
+      <p id="lgMsg" class="lgmsg" hidden></p>
+      <button class="btn lgbtn" id="lgGo" type="submit">Entrar</button>
     </form>
-    <div class="authl">
-      <button class="lnk" id="aMode" type="button">¿Primera vez? Crear cuenta</button>
-      <button class="lnk" id="aForgot" type="button">He olvidado la contraseña</button>
-    </div>
+    <div class="lglinks"><button class="lnk" id="lgMode" type="button">¿Primera vez? Crear cuenta</button><button class="lnk" id="lgForgot" type="button">He olvidado la contraseña</button></div>
   </div>
 </div>
 
-<div id="wiz" class="center" hidden></div>
+<header><div class="hwrap">
+  <div class="htop">
+    <div class="brand"><svg class="logo" viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="26" fill="#0b2c21"/><path d="M48 17 L75 39 Q78 42 78 46 V74 Q78 80 72 80 H24 Q18 80 18 74 V46 Q18 42 21 39 Z" fill="#1baf7a"/><rect x="30" y="60" width="9" height="12" rx="4.5" fill="#0f3b2c"/><rect x="43.5" y="52" width="9" height="20" rx="4.5" fill="#0f3b2c"/><rect x="57" y="43" width="9" height="29" rx="4.5" fill="#7ff0c4"/></svg><div class="bt"><h1>Mis cuentas</h1><span id="syncSt" class="sync">Guardado en este dispositivo</span></div></div>
+    <button class="hadd" id="fab" aria-label="Apuntar">+ Apuntar</button>
+  </div>
+  <div class="hctl"><select id="yearSel" aria-label="Año" class="yearsel"></select><span class="seg modeSeg"><button data-modo="sencillo">Sencillo</button><button data-modo="completo">Completo</button></span><span class="hnorm">Andalucía · normativa <span id="paramYear">2026</span></span></div>
+  <div class="navrow"><nav id="tabs" aria-label="Secciones">
+    <button data-g="resumen" class="on">Resumen</button>
+    <button data-g="mes">Mes</button>
+    <button data-g="dinero">Dinero</button>
+    <button data-g="nomren">Nómina y renta</button>
+    <button data-g="ajustes">Ajustes</button>
+  </nav><button class="hadd2" id="fab2" aria-label="Apuntar" tabindex="-1">+</button></div>
+  <div class="subnav" id="subnav" hidden></div>
+  <nav id="tabsAll" aria-hidden="true">
+    <button data-t="resumen" class="on">Resumen</button>
+    <button data-t="patrimonio">Patrimonio</button>
+    <button data-t="nomina">Nómina</button>
+    <button data-t="cobee">Cobee</button>
+    <button data-t="presupuesto">Presupuesto</button>
+    <button data-t="ahorro">Ahorro</button>
+    <button data-t="inversiones">Inversiones</button>
+    <button data-t="renta">Renta</button>
+    <button data-t="ajustes">Parámetros</button>
+  </nav>
+</div></header>
 
-<div id="app" hidden>
-  <header>
-    <div class="hwrap">
-      <div class="top">
-        <div class="brand">
-          <img class="blogo" src="icon-192.png?v=4" alt="">
-          <div class="bt"><h1 id="hola">Mis cuentas</h1><span id="sync" class="sync"></span></div>
-        </div>
-        <div class="mnav">
-          <button class="ib" id="mPrev" aria-label="Mes anterior">‹</button>
-          <span id="mLbl"></span>
-          <button class="ib" id="mNext" aria-label="Mes siguiente">›</button>
-        </div>
-      </div>
-      <nav>
-        <button data-t="mes" class="on">Este mes</button>
-        <button data-t="gastos">Gastos</button>
-        <button data-t="cuentas">Cuentas</button>
-        <button data-t="plan">Mi plan</button>
-        <button data-t="ajustes">Ajustes</button>
-      </nav>
+<main>
+<!-- RESUMEN -->
+<section id="s-resumen" class="on">
+  <div class="card bienv" id="bienv" hidden>
+    <h2>Empieza por aquí</h2>
+    <p class="note" style="margin-top:0">La app está vacía para que la dejes a tu gusto. Ve paso a paso; todo se puede cambiar cuando quieras.</p>
+    <ol class="bsteps">
+      <li><button data-ir="nomina"><b>Tu nómina</b><small>Sueldo bruto, pagas y lo que te llega cada mes</small><i>›</i></button></li>
+      <li><button data-ir="inversiones"><b>Tus cuentas e inversiones</b><small>Bancos, saldo de hoy y aportaciones automáticas</small><i>›</i></button></li>
+      <li><button data-ir="presupuesto"><b>Tu presupuesto</b><small>Gastos fijos, variables y lo que quieres ahorrar</small><i>›</i></button></li>
+      <li><button data-ir="ahorro"><b>Tus objetivos</b><small>Para qué ahorras y cuánto te falta</small><i>›</i></button></li>
+    </ol>
+    <div class="bfoot"><label class="c"><input type="checkbox" id="bCobee"> Tengo retribución flexible (Cobee u otra)</label><button class="btn sec" id="bOk">Ya está, ocultar</button></div>
+  </div>
+  <div class="kpis herowrap" id="heroWrap" hidden><div class="hero" id="hero"></div></div>
+  <div class="card autonote" id="autoNote" hidden></div>
+  <div class="card agenda" id="agenda" hidden></div>
+  <div class="card autonote rednote" id="redNote" hidden></div>
+  <button class="quickrow" id="goCuad"><span><b>Cuadrar saldos con el banco</b><small>Pon el saldo real de cada cuenta y la app se ajusta</small></span><i aria-hidden="true">›</i></button>
+  <div class="kpis" id="kpis"></div>
+  <div class="card repcard" id="repCard" hidden></div>
+  <div class="card" style="margin-top:12px" id="liqCard">
+    <div class="liqhead"><h2 style="margin:0">Cierre del mes</h2><select id="liqSel" aria-label="Mes"></select></div>
+    <div id="liq"></div>
+    <p class="replink"><button class="lnk" data-repopen="1" id="repLink">Hacer el repaso del mes</button></p>
+  </div>
+  <div class="card" id="tipsCard">
+    <h2>Consejos para mejorar</h2>
+    <p class="note" style="margin-top:0">Salen de lo que apuntas cada mes. Se actualizan solos.</p>
+    <div id="tips"></div>
+    <button class="add" id="tipsMore" style="margin-top:6px" hidden></button>
+  </div>
+  <div class="card">
+    <div class="hrow" style="margin-bottom:4px"><h2>A dónde va tu dinero</h2><div class="seg"><button data-dnm="mes">Este mes</button><button data-dnm="ano">En el año</button></div></div>
+    <p class="tsub" id="dnAnoTit" style="margin:0"></p>
+    <div class="donut1"><div id="dnAno"></div><div class="legend dleg" id="dnAnoLeg"></div></div>
+    <p class="note">Con lo que te ha llegado y lo que has gastado de verdad (lo que apuntas); lo que aún no has apuntado cuenta con lo previsto. Tu presupuesto completo está en la pestaña Presupuesto.</p>
+  </div>
+  <div class="card">
+    <div class="hrow"><h2 id="catTit">A dónde va tu dinero en el año</h2><div class="seg" id="catModo"><button data-catm="hoy">Hasta hoy</button><button data-catm="ano">Año completo</button></div></div>
+    <div class="kpis k3" id="catKpis"></div>
+    <h3 class="sub3">Tus gastos, de mayor a menor</h3>
+    <div id="catGastos"></div>
+    <p class="note" id="catNote"></p>
+  </div>
+  <div class="card">
+    <h2>De dónde te entra y cuánto guardas en el año</h2>
+    <h3 class="sub3" style="margin-top:6px">Ingresos</h3>
+    <div id="catIng"></div>
+    <h3 class="sub3">Ahorro e inversión</h3>
+    <div id="catDest"></div>
+  </div>
+  <div class="card adv">
+    <h2>Tu IRPF del año</h2>
+    <table id="irpfSummary"></table>
+  </div>
+  <div class="card">
+    <h2>Descargar informe (PDF)</h2>
+    <p class="note" style="margin-top:0">Solo totales: sin tu nombre, sin cuentas ni detalle de cada gasto. Elige qué incluir.</p>
+    <div style="display:flex;flex-direction:column;gap:6px;margin:10px 0">
+      <label class="c"><input type="checkbox" id="rep-resumen" checked> Resumen</label>
+      <label class="c"><input type="checkbox" id="rep-presu" checked> Presupuesto mensual</label>
+      <label class="c"><input type="checkbox" id="rep-irpf" checked> Nómina e IRPF</label>
+      <label class="c"><input type="checkbox" id="rep-inv" checked> Inversiones (por plataforma)</label>
+      <label class="c"><input type="checkbox" id="rep-pat" checked> Patrimonio</label>
+      <label class="c"><input type="checkbox" id="rep-evo"> Evolución del patrimonio</label>
     </div>
-  </header>
-  <main>
-    <section id="t-mes" class="on"></section>
-    <section id="t-gastos"></section>
-    <section id="t-cuentas"></section>
-    <section id="t-plan"></section>
-    <section id="t-ajustes"></section>
-  </main>
-</div>
+    <button class="btn" id="repBtn">Descargar PDF</button>
+    <p class="note" id="repMsg"></p>
+  </div>
+  <div class="card soloia" id="impCard">
+    <h2>Subir un documento</h2>
+    <p class="note" style="margin-top:0">Extractos del banco o la tarjeta, o informes fiscales (por ejemplo, el de Trade Republic). Claude lee los movimientos, los clasifica con tus conceptos y tú revisas antes de añadirlos.</p>
+    <input type="file" id="impFile" accept=".pdf,.csv,.txt,.xlsx,.xls,image/*" hidden>
+    <button class="btn" id="impBtn" data-impopen="1">Subir PDF, Excel, CSV o foto</button>
+    <p class="note" id="impMsg" style="margin-bottom:0"></p>
+  </div>
+  <div class="card">
+    <h2>Aspecto</h2>
+    <div class="seg" style="max-width:320px"><button data-estilo="mod">Moderno</button><button data-estilo="clasico">Clásico</button></div>
+    <p class="note">Solo cambia cómo se ve; tus datos no se tocan.</p>
+  </div>
+  <div class="card">
+    <h2>Tus datos</h2>
+    <p class="note" style="margin-top:0">Descarga una copia con todo lo que tienes en la app, o tus movimientos en una tabla para Excel o Numbers.</p>
+    <div class="bkrow"><button class="btn" id="bkJson">Descargar copia completa</button><button class="add" id="bkCsv">Movimientos (CSV)</button><label class="add bkup">Restaurar una copia<input type="file" id="bkFile" accept=".json,application/json" hidden></label></div>
+    <p class="note" id="bkMsg" style="margin-bottom:0"></p>
+    <div id="bkPrev"></div>
+    <h3 style="margin-top:14px">Copias automáticas</h3><p class="note" style="margin-top:0">Cada semana la app guarda sola una copia en tu cuenta y conserva las 4 últimas. Si algo se estropea, vuelves a una.</p><div id="bkAuto"></div>
+  </div>
+</section>
 
-<script type="module" src="app.js?v=4"></script>
+<!-- NÓMINA -->
+<section id="s-patrimonio">
+  <div class="kpis" id="patKpis"></div>
+  <div class="card" style="margin-top:12px">
+    <h2>Lo que tienes</h2>
+    <div id="patChart"></div>
+    <div class="legend" id="patLegend"></div>
+    <table id="patTable" style="margin-top:12px"></table>
+    <p class="note">Salen de la pestaña Inversiones (solo tu parte en las cuentas compartidas). Cuentas remuneradas, monetarios, Cartera Ahorro y productos de «Solo saldo» cuentan como <b>liquidez</b>; el resto, como inversión.</p>
+  </div>
+  <div class="card">
+    <h2>Bienes</h2>
+    <p class="note" style="margin-top:0">El coche, la tecnología, los muebles, joyas, una vivienda… Elige el tipo y cómo cambia su valor con el tiempo:<br>· <b>Tabla de Hacienda</b> (coches, todoterrenos, motos y quads): baja según los años desde la primera matriculación (100 % el primer año, 84 % el segundo, 67 % el tercero… hasta el 10 %).<br>· <b>Tabla oficial de amortización</b> (tecnología, electrónica, muebles, electrodomésticos): pierde cada año el % que fija la ley.<br>· <b>Valor de referencia del Catastro</b> (viviendas y locales): el valor oficial que publica el Catastro cada año.<br>· <b>Pierde o gana un % al año</b>: tú decides el porcentaje.<br>· <b>Valor a mano</b>: para lo que tasas tú o sigue un precio de mercado (oro, coleccionismo).</p>
+    <div id="bienesList" style="margin-top:10px"></div>
+    <button class="add" id="addBien">+ Añadir bien</button>
+  </div>
+  <div class="card">
+    <h2>Deudas</h2>
+    <p class="note" style="margin-top:0">Pon una vez lo que te queda por pagar según tu banco y la fecha de ese dato, la cuota, el día que te la cobran y el TIN. A partir de ahí, lo pendiente baja solo cada día de cobro, sin que tengas que tocar nada.</p>
+    <div id="deuTot"></div>
+    <div id="deudasList" style="margin-top:10px"></div>
+    <div id="amortList"></div>
+    <button class="add" id="addDeuda">+ Añadir deuda</button>
+  </div>
+  <div class="card">
+    <h2>Cómo evoluciona tu patrimonio</h2>
+    <p class="note" style="margin-top:0">Cada mes, la primera vez que abres la herramienta, se guarda una foto de lo que tienes y debes. También puedes guardar una a mano.</p>
+    <div class="evoctl"><label class="c"><input type="checkbox" id="patReal"> En euros de hoy</label><label class="infl">Inflación anual %<input type="text" inputmode="decimal" data-num="1" id="patInfl" placeholder="2,5"></label></div>
+    <div id="patEvo"></div>
+    <button class="btn sec" id="snap2" style="margin-top:10px">Guardar foto de hoy</button>
+    <table id="patHist" style="margin-top:12px"></table>
+    <h3>Por años</h3>
+    <table id="patYears"></table>
+  </div>
+</section>
+
+<section id="s-nomina">
+  <div class="card">
+    <div id="nomBox"></div>
+    <h2>Tu salario</h2>
+    <div class="grid">
+      <label class="f">Salario bruto anual (€)<input type="text" inputmode="decimal" data-num="1" step="100" data-k="nomina.bruto"></label>
+      <label class="f">Número de pagas<select data-k="nomina.pagas"><option value="12">12</option><option value="14">14</option></select></label>
+      <label class="f">Contrato<select data-k="nomina.contrato"><option value="indefinido">Indefinido</option><option value="temporal">Temporal</option></select></label>
+      <label class="f">% retención IRPF de tu nómina <span style="color:var(--muted)">(vacío = estimado)</span><input type="text" inputmode="decimal" data-num="1" step="0.01" data-k="nomina.retManual" placeholder="auto"></label>
+      <label class="f">Seguro médico que te paga la empresa (€/mes)<input type="text" inputmode="decimal" data-num="1" step="0.01" data-k="nomina.segEmp" placeholder="0"></label>
+    </div>
+    <label class="c" style="margin-top:10px"><input type="checkbox" data-k="nomina.prorr"> Pagas extra prorrateadas en las mensualidades</label>
+  </div>
+
+  <div class="card">
+    <h2>Nómina mensual</h2>
+    <table id="nominaTable"></table>
+    <p class="note">La Seguridad Social se cotiza cada mes con las pagas extra ya prorrateadas, así que en la paga extra no se descuenta. Lo que pagas con Cobee se resta de la nómina como «retribución en especie».</p>
+  </div>
+
+  <div class="card">
+    <h2>Reducciones y deducciones</h2>
+    <p class="note" style="margin-top:0">Se calculan solo con lo que tienes apuntado. El plan de pensiones sale de Inversiones. El resto sale de las filas de Presupuesto que marques con su casilla «Deduce» y de los gastos que añadas abajo.</p>
+    <table id="dedTable" style="margin-top:8px"></table>
+    <h3>Añadir gastos deducibles directamente</h3>
+    <p class="note" style="margin-top:0">Para lo que no está en tu presupuesto mensual, como un donativo puntual. Pon el <b>importe pagado en el año</b> y la herramienta aplica el porcentaje que le toca. En «Otra deducción» pon el euro a euro que te deduces (se resta tal cual del IRPF).</p>
+    <div id="dedExtraList"></div>
+    <button class="add" id="addDed">+ Añadir gasto deducible</button>
+    <h3>Importe fijo para este año (opcional)</h3>
+    <p class="note" style="margin-top:0">Lo normal es dejarlo en blanco: la deducción se calcula con lo que apuntas de verdad cada mes en <b>Presupuesto → Control del mes</b> (los meses sin apuntar usan lo previsto) y con los gastos deducibles de arriba. Si lo rellenas, se usa ese importe anual tal cual, solo este año.</p>
+    <div class="grid">
+      <label class="f">Plan de pensiones (€/año)<input type="text" inputmode="decimal" data-num="1" step="0.01" data-k="ded.fix.plan" placeholder="Calculado"></label>
+      <label class="f">Donativos (€/año)<input type="text" inputmode="decimal" data-num="1" step="0.01" data-k="ded.fix.don" placeholder="Calculado"></label>
+      <label class="f">Gimnasio / deporte (€/año)<input type="text" inputmode="decimal" data-num="1" step="0.01" data-k="ded.fix.gym" placeholder="Calculado"></label>
+      <label class="f">Alquiler (€/año)<input type="text" inputmode="decimal" data-num="1" step="0.01" data-k="ded.fix.alq" placeholder="Calculado"></label>
+      <label class="f">Veterinario (€/año)<input type="text" inputmode="decimal" data-num="1" step="0.01" data-k="ded.fix.vet" placeholder="Calculado"></label>
+    </div>
+    <h3>Requisitos</h3>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <label class="c"><input type="checkbox" data-k="ded.alqEleg"> Alquiler: tengo menos de 35 años (o más de 65, o soy víctima de violencia o terrorismo)</label>
+      <label class="c"><input type="checkbox" data-k="ded.discap"> Tengo discapacidad reconocida (límite del alquiler: 1.500 €)</label>
+      <label class="c"><input type="checkbox" data-k="ded.donRec"> Donativos: llevo 3 años o más donando lo mismo o más a la misma entidad (45 % en vez del 40 %)</label>
+    </div>
+    <label class="f" style="margin-top:10px;max-width:340px">Aportación de tu empresa a un plan de empleo (€/año)<input type="text" inputmode="decimal" data-num="1" step="50" data-k="ded.planEmpresa"></label>
+    <p class="note" id="gymNote"></p>
+  </div>
+
+  <div class="card">
+    <h2>Cálculo del IRPF paso a paso</h2>
+    <table id="irpfTable"></table>
+  </div>
+</section>
+
+<!-- COBEE -->
+<section id="s-cobee">
+  <div class="card">
+    <h2 id="cobNowTit">Cobee este periodo</h2>
+    <div class="kpis k3" id="cobNowKpis"></div>
+    <div class="hbar" style="margin-top:10px"><span>Llevas</span><div id="cobNowBar"></div><b id="cobNowPct"></b></div>
+    <div class="cobadd"><input type="text" inputmode="decimal" id="cobQv" placeholder="Importe (p. ej. 9,80)" aria-label="Importe"><select id="cobQc" aria-label="Tipo"></select><input type="date" id="cobQf" aria-label="Fecha"><button class="btn" data-cobadd="1">Apuntar</button></div>
+    <div class="chips" id="cobNowChips" style="justify-content:flex-start;margin-top:8px"></div>
+    <p class="note" id="cobNowNote"></p>
+  </div>
+  <div class="card">
+    <h2>Retribución flexible (Cobee)</h2>
+    <p class="note" style="margin-top:0">Lo que gastas con Cobee se paga con tu sueldo bruto, así que dentro de los límites legales no paga IRPF. Sí cotiza a la Seguridad Social.</p>
+    <div class="grid" style="margin-top:10px">
+      <label class="f">Días laborables al mes<input type="text" inputmode="decimal" data-num="1" step="1" min="0" max="23" data-k="cobee.dias"></label>
+    </div>
+    <h3>Tu gasto mensual previsto</h3>
+    <div class="grid">
+      <label class="f">Comida / ticket restaurante (€/mes)<input type="text" inputmode="decimal" data-num="1" step="5" data-k="cobee.restaurante"></label>
+      <label class="f">Transporte público (€/mes)<input type="text" inputmode="decimal" data-num="1" step="5" data-k="cobee.transporte"></label>
+      <label class="f">Seguro médico (€/mes)<input type="text" inputmode="decimal" data-num="1" step="1" data-k="cobee.seguro"></label>
+      <label class="f">Personas en el seguro<input type="text" inputmode="decimal" data-num="1" step="1" min="1" data-k="cobee.personas"></label>
+      <label class="f">Guardería (€/mes)<input type="text" inputmode="decimal" data-num="1" step="10" data-k="cobee.guarderia"></label>
+      <label class="f">Formación (€/mes)<input type="text" inputmode="decimal" data-num="1" step="5" data-k="cobee.formacion"></label>
+    </div>
+    <div id="cobeeWarn"></div>
+  </div>
+  <div class="card">
+    <h2>Lo que has gastado cada mes</h2>
+    <p class="note" style="margin-top:0">Apunta lo que de verdad has gastado con Cobee cada mes. Los meses apuntados usan lo real; los que faltan, lo previsto arriba. Así el ahorro de IRPF se ajusta solo. Aquí apuntas lo que te descuentan en cada nómina. Los gastos que apuntes uno a uno con «+ Apuntar» se colocan solos en la nómina en la que te los descontarán (la regla del día de corte está en Parámetros). Lo verás también en Presupuesto → Control del mes.</p>
+    <div id="cobLog" style="margin-top:8px"></div>
+    <table id="cobLogTable" style="margin-top:12px"></table>
+  </div>
+  <div class="card">
+    <h2>Lo que te ahorra</h2>
+    <table id="cobeeTable"></table>
+    <p class="note">La formación solo está exenta si tu empresa la ofrece para tu puesto (actualización o reciclaje). Pregunta en RRHH si tu formación entra en Cobee antes de contar con ella.</p>
+  </div>
+</section>
+
+<!-- PRESUPUESTO -->
+<section id="s-presupuesto">
+  <div class="card" id="ptopCard" data-col="0">
+    <h2>Tu presupuesto del mes</h2>
+    <div id="ptop"></div>
+    <p class="note" style="margin:8px 0 0">Toca una línea para ver o editar lo que tiene dentro.</p>
+  </div>
+  <div data-ck="ing" data-col="0" class="card plan">
+    <h2>Ingresos</h2>
+    <label class="f" style="max-width:340px">Nómina que uso para el presupuesto
+      <select data-k="presu.ref"><option value="ordinario">Mes ordinario</option><option value="promedio">Promedio (neto anual ÷ 12)</option></select>
+    </label>
+    <p class="note" id="refNote"></p>
+    <h3>Otros ingresos mensuales</h3>
+    <div id="list-extras"></div>
+    <button class="add" data-add="extras">+ Añadir ingreso</button>
+  </div>
+  <div data-ck="fij" data-col="0" class="card plan">
+    <h2>Gastos fijos</h2>
+    <div id="list-fijos"></div>
+    <div id="list-fijos-deu"></div>
+    <button class="add" data-add="fijos">+ Añadir gasto fijo</button>
+  </div>
+  <div data-ck="var" data-col="0" class="card plan">
+    <h2>Gastos variables</h2>
+    <div id="list-variables"></div>
+    <button class="add" data-add="variables">+ Añadir gasto variable</button>
+    <p class="note" id="impNote"></p>
+    <p class="note">Se ajustan solos con la media de tus últimos meses completos (hasta 6) cuando tengas al menos 2 apuntados; hasta entonces usan la cifra que pongas. En «Deduce» marcas si te desgrava.</p>
+  </div>
+  <div data-ck="anu" data-col="0" class="card plan">
+    <h2>Gastos anuales</h2>
+    <p class="note" style="margin-top:0">Pagos que llegan una vez al año (seguro del coche, IBI, ITV, impuesto de circulación…). Pon el <b>importe anual</b> y el <b>mes en que te lo cobran</b>. Cuenta como gasto solo ese mes; el resto de meses vas apartando la parte que toca para tenerlo listo.</p>
+    <div id="list-anuales" style="margin-top:8px"></div>
+    <button class="add" data-add="anuales">+ Añadir gasto anual</button>
+    <p class="note" id="anualNote"></p>
+  </div>
+  <div data-ck="sub" data-col="0" class="card plan">
+    <h2>Suscripciones</h2>
+    <p class="note" style="margin-top:0">Una fila por plataforma. Pon lo que pagas, si es <b>al mes</b> o <b>al año</b>, y el <b>día de cobro</b> (en las anuales, también el mes). La próxima fecha de cargo se actualiza sola.</p>
+    <div id="subsSum" style="margin-top:8px"></div>
+    <div id="list-subs" style="margin-top:8px"></div>
+    <button class="add" data-add="subs">+ Añadir suscripción</button>
+  </div>
+  <div data-ck="aho" data-col="0" class="card plan">
+    <h2>Ahorro e inversión</h2>
+    <div id="list-ahorro"></div>
+    <div id="list-ahorro-lk"></div>
+    <button class="add" data-add="ahorro">+ Añadir ahorro</button>
+  </div>
+  <div data-ck="cat" class="card catcard">
+    <h2>En qué se va tu dinero</h2>
+    <label class="f" style="max-width:240px">Mes<select id="catM" aria-label="Mes"></select></label>
+    <div id="catBars"></div>
+  </div>
+  <div data-ck="bus" class="card buscard">
+    <h2>Buscar en tus movimientos</h2>
+    <div class="busf"><input type="search" id="busQ" placeholder="Concepto: supermercado, gasolina…" aria-label="Buscar" autocomplete="off"><select id="busM" aria-label="Mes"></select></div>
+    <div id="busRes"></div>
+  </div>
+  <div class="card cobmini">
+    <div class="hrow"><h2 id="cobMiniTit">Cobee este periodo</h2><button class="add" data-gocob="1" style="margin:0">Ver detalle</button></div>
+    <div class="hbar"><span>Llevas</span><div id="cobMiniBar"></div><b id="cobMiniV"></b></div>
+    <p class="note" id="cobMiniN" style="margin-bottom:0"></p>
+  </div>
+  <div data-ck="bal" class="card">
+    <h2 id="balTit">Balance del mes</h2>
+    <div class="kpis k3" id="balKpis"></div>
+    <div id="balBars" style="margin-top:12px"></div>
+    <table id="presuTable" class="bal" style="margin-top:6px"></table>
+    <p class="note" id="balNote"></p>
+  </div>
+  <div data-ck="ctl" class="card">
+    <h2>Este mes, concepto a concepto</h2>
+    <p class="note" style="margin-top:0">Elige el mes y apunta lo que has gastado de verdad en cada concepto.</p>
+    <div id="ctrlBox" style="margin-top:8px"></div>
+  </div>
+  <div data-ck="ano" class="card">
+    <div class="hrow"><h2>Tu año: ingresos y gastos</h2><label class="desde">Contar desde<select id="desdeSel"></select></label></div>
+    <div class="kpis" id="anoKpis"></div>
+    <div id="anoChart" style="margin-top:14px"></div>
+    <div class="legend" id="anoLegend"></div>
+    <h3 class="sub3">¿En qué se ha ido el dinero?</h3>
+    <div id="anoReparto"></div>
+    <table id="anoTable" class="bal ano" style="margin-top:10px"></table>
+    <p class="note" id="anoNote"></p>
+  </div>
+  <div data-ck="rya" class="card plan">
+    <h2>Resumen del año</h2>
+    <table id="ctrlYear"></table>
+  </div>
+</section>
+
+<!-- INVERSIONES -->
+<section id="s-ahorro">
+  <div class="card">
+    <h2>Tu ahorro</h2>
+    <div class="kpis k3" id="ahoKpis"></div>
+    <div class="colbox"><label class="f colm">Meses de colchón que quieres<input type="text" inputmode="numeric" id="colMesIn" placeholder="3–6" maxlength="2" autocomplete="off"></label><p class="note" id="colNote"></p></div>
+    <table id="ahoTable" style="margin-top:12px"></table>
+    <p class="note">Aquí van tus cuentas bancarias, cuentas remuneradas, fondos monetarios y cuentas a tipo fijo: el dinero que tienes disponible. Las aportaciones que pongas se apuntan solas igual que en Inversiones, y en el presupuesto cuentan como «Ahorro en tus cuentas».</p>
+  </div>
+  <div class="card" id="prevCard">
+    <h2>Previsión de saldo</h2>
+    <p class="note" style="margin-top:0">Lo que tendrías en tus cuentas al acabar cada uno de los próximos 6 meses, si todo sigue como en tu presupuesto. Parte de lo que tienes hoy.</p>
+    <div id="prevBody"></div>
+  </div>
+  <div class="card">
+    <h2>Objetivos de ahorro</h2>
+    <div id="objList"></div>
+    <button class="add" id="objAdd" style="margin-top:10px">+ Añadir objetivo</button>
+    <button class="btn sec" id="parBtn" style="margin-top:10px">Resumen para tu pareja</button>
+  </div>
+  <div class="card" id="cuadreCard">
+    <h2>Cuadrar cuentas</h2>
+    <p class="note" style="margin-top:0">Una vez al mes, pon el saldo real que ves en cada banco. La app te dice la diferencia con lo que ella calcula y se pone al día.</p>
+    <p class="note" id="cuadreEstado"></p>
+    <div id="cuadreBody"></div><div id="cuadreHist"></div>
+  </div>
+  <div class="card">
+    <h2>Intereses de tus cuentas</h2>
+    <p class="note" style="margin-top:0" id="ahoRcm"></p>
+    <button class="btn sec" data-gorcm="1">Apuntar intereses o ver lo que pagarás</button>
+  </div>
+  <div class="card">
+    <h2>Traspasos automáticos</h2>
+    <p class="note" style="margin-top:0">Los que tienes programados en tu banco entre tus cuentas. El día que toca, una cuenta baja y la otra sube sola. Nunca cuentan como gasto. En «Cuenta como» eliges si es un simple traspaso (no suma en nada) o si quieres que cuente como ahorro o inversión.</p>
+    <div id="traList"></div>
+    <button class="add" data-traadd="1">+ Añadir traspaso automático</button>
+  </div>
+  <div class="card">
+    <h2>Tus bancos y cuentas</h2>
+    <div id="ahoList" style="margin-top:12px"></div>
+  </div>
+  <div class="card">
+    <h2>Lo que la app ha movido sola</h2>
+    <p class="note" style="margin-top:0">Aportaciones, cuotas, suscripciones y traspasos automáticos, con su fecha. Si alguno no ha pasado de verdad, deshazlo con ↶: se devuelve el dinero y ese mes ya no se vuelve a aplicar.</p>
+    <div id="autoLogList"></div>
+  </div>
+  <div class="card">
+    <h2>Movimientos de tus cuentas</h2>
+    <div id="mvHead"></div>
+    <div class="mvf"><select id="mvAcc"></select><select id="mvMes"></select></div>
+    <div id="mvList"></div>
+  </div>
+</section>
+
+<section id="s-inversiones">
+  <div class="card">
+    <h2>¿Estoy ganando o perdiendo?</h2>
+    <div id="sheetBox"></div>
+    <div class="kpis" id="gpKpis"></div>
+    <table id="gpTable" style="margin-top:12px"></table>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+      <button class="btn sec" id="snap">Guardar foto de hoy</button>
+    </div>
+    <p class="note" id="regNote"></p>
+  </div>
+  <div class="card">
+    <h2>Tus plataformas de inversión</h2>
+    <p class="note" style="margin-top:0"><b>Aportado</b>: todo el dinero que has metido hasta hoy. <b>Valor</b>: lo que marca la app ahora mismo. La diferencia es lo que ganas o pierdes. <b>Tipo de activo</b>: decide qué escenarios de rentabilidad se usan en la proyección (se cambian en Parámetros). Todas las automatizaciones pueden descontarse de una cuenta: en cada aportación, el campo <b>«Sale de»</b>; en las cuotas de deudas y en las suscripciones, <b>«Se carga en»</b>. En las aportaciones, cuando se apunte sola, esa cuenta bajará lo mismo. Si subes el <b>Aportado</b> a mano porque has metido dinero, la diferencia cuenta como aportación de este mes en tu presupuesto (y si lo bajas, se resta).</p>
+    <div id="invList" style="margin-top:12px"></div>
+  </div>
+  <div class="card mas">
+    <h2>Redondeo y saveback</h2>
+    <p class="note" style="margin-top:0">Elige cuánto entra y a qué producto va. Lo acumulado aparece desglosado en ese producto.</p>
+    <div id="flujos"></div>
+  </div>
+  <div class="card mas">
+    <h2>Evolución</h2>
+    <div id="histChart"></div>
+    <div class="legend" id="histLegend"></div>
+    <table id="histTable" style="margin-top:12px"></table>
+  </div>
+  <div class="card mas">
+    <h2>Proyección en tres escenarios</h2>
+    <p class="note" style="margin-top:0">Parte de lo que tienes hoy (Valor) y suma tus aportaciones. Cada producto crece según su tipo de activo en un escenario pesimista, base y optimista.</p>
+    <label class="f" style="max-width:200px">Años<input type="text" inputmode="decimal" data-num="1" min="1" max="40" step="1" data-k="years"></label>
+    <div id="projChart" style="margin-top:10px"></div>
+    <div class="legend" id="projLegend"></div>
+    <div style="overflow-x:auto;margin-top:12px"><table id="projTable" style="font-size:13px"></table></div>
+    <p class="note">Rentabilidades nominales anuales, sin impuestos ni inflación (con una inflación del ~2 %, el poder de compra real sería algo menor). Nada está garantizado: el pesimista no es el peor caso posible. Al vender, la ganancia de los fondos tributa en la base del ahorro (19 % hasta 6.000 €), y el rescate del plan de pensiones tributa como sueldo.</p>
+  </div>
+  <button class="btn sec onlysimple" data-showmas="1">Más: impuestos, redondeo, evolución y proyección</button>
+  <div class="card mas">
+    <h2>Mover dinero entre productos</h2>
+    <p class="note" style="margin-top:0">Para pasar dinero de un producto a otro sin que cuente como aportación nueva. Lo aportado y la ganancia se mueven en proporción, así que ningún producto sale con pérdidas o ganancias falsas.</p>
+    <div id="movBox" style="margin-top:10px"></div>
+    <h3>Últimos movimientos</h3>
+    <table id="movTable"></table>
+  </div>
+  <div class="card mas" id="rcmCard">
+    <h2>Ventas, intereses y dividendos: lo que pagarás</h2>
+    <p class="note" style="margin-top:0">Apunta cada venta de fondos, ETF, acciones o cripto, y los intereses o dividendos que te paguen. La app calcula la ganancia o pérdida, el impuesto de la <b>base del ahorro</b> y, restando lo que ya te hayan retenido, lo que te tocará pagar o te devolverán en la renta.</p>
+    <div class="kpis k3" id="rcmKpis" style="margin-top:10px"></div>
+    <div class="rcmf" id="rcmForm"></div>
+    <table id="rcmTable" class="rcmt" style="margin-top:12px"></table>
+    <p class="note" id="rcmNote"></p>
+  </div>
+</section>
+
+<!-- AJUSTES -->
+<section id="s-renta">
+  <div class="card" data-col="0">
+    <h2 id="declTit">Declaración de la Renta</h2>
+    <p class="note" id="declSub" style="margin-top:0"></p>
+    <div id="declHero" style="margin-top:10px"></div>
+  </div>
+  <div class="card soloia" data-col="0">
+    <h2>Tus documentos</h2>
+    <p class="note" style="margin-top:0">Sube lo que te llegue para este ejercicio: el certificado de retenciones de tu empresa, los informes fiscales de tus bancos y brókeres (Trade Republic, Revolut, MyInvestor…), y los certificados de donativos o del plan de pensiones. Claude los lee y tú revisas antes de añadir. Lo que traiga un documento sustituye a lo que apuntaste en la app para ese mismo producto.</p>
+    <input type="file" id="declFile" accept=".pdf,.csv,.txt,.xlsx,.xls,image/*" hidden>
+    <button class="btn" id="declBtn" style="margin-top:10px">Subir documento fiscal</button>
+    <p class="note" id="declMsg"></p>
+    <div id="declDocs" style="margin-top:8px"></div>
+  </div>
+  <div class="card" data-col="1"><h2>Cómo sale el resultado</h2><div id="declBody"></div></div>
+</section>
+<section id="s-ajustes">
+  <div class="card">
+    <h2>Tu cuenta</h2>
+    <div class="acrow"><span>Email</span><b id="fbEmail">—</b></div>
+    <label class="c" style="margin-top:10px"><input type="checkbox" id="usaCobee"> Tengo retribución flexible (Cobee u otra): muestra su sección</label>
+    <button class="btn sec" id="fbOut" style="margin-top:12px">Cerrar sesión</button>
+  </div>
+  <div class="card solocobee">
+    <h2>Cobee</h2>
+    <label class="f" style="max-width:260px">Día en que empieza cada mes de Cobee<input type="text" inputmode="decimal" data-num="1" min="2" max="28" inputmode="numeric" id="cobCorteIn" placeholder="15"></label>
+    <p class="note">Tu empresa cierra Cobee el día anterior a este. Con 15, lo que gastas del 15 de noviembre al 14 de diciembre cuenta como «noviembre» y se descuenta en la nómina de enero.</p>
+  </div>
+  <div class="card">
+    <h2>Parámetros fiscales</h2>
+    <h3 style="margin-top:0">Normas por año</h3>
+    <div class="normrow"><label class="f">Normas guardadas<select id="normYear"></select></label><div class="normbtns"><button class="btn sec" id="normLoad">Cargar en este año</button><button class="btn sec" id="normDel" hidden>Quitar las mías</button></div></div>
+    <p class="note" id="normInfo"></p>
+    <p class="note" id="normNote"></p>
+    <details class="normdet"><summary>Guardar o importar normas</summary>
+      <div class="normsave"><label class="f">De dónde salen<input type="text" id="normFuente" placeholder="p. ej. Orden de cotización 2027, BOJA…"></label><label class="f">Notas (cambios nuevos, cosas pendientes)<textarea id="normNotas" rows="2" placeholder="p. ej. Nueva deducción por alquiler para menores de 35"></textarea></label>
+      <button class="btn sec" id="normSave">Guardar los valores de abajo como normas de este año</button></div>
+      <label class="f" style="margin-top:12px">Importar (pegar JSON)<textarea id="normJson" rows="5" placeholder='{"year":"2028","smi":18500,"ssMEI":0.18,"escA":[[13000,9.5],[21100,12],[35200,15],[60000,18.5],[null,22.5]]}'></textarea></label>
+      <div class="normbtns"><button class="btn" id="normImp">Importar</button><button class="btn sec" id="normCopy">Copiar las de este año</button></div>
+      <p class="note" id="normImpMsg"></p>
+      <p class="note">Cada año, pídele a Claude «dame el JSON de normas fiscales de 2028 para mi app» y pégalo aquí. Solo hace falta poner lo que cambia; lo demás se mantiene. Si aparece algo nuevo que la app aún no calcula (una deducción nueva, por ejemplo), apúntalo en Notas y pide que se añada a la app.</p>
+    </details>
+    <label class="c" style="margin-top:8px"><input type="checkbox" data-k="rebajaAnd"> Incluir la rebaja andaluza de −0,25 puntos en los cuatro primeros tramos (en trámite, con efectos desde el 1/1/2026 si se aprueba)</label>
+    <h3>Valores cargados</h3>
+    
+    <div class="grid">
+      <label class="f">Ejercicio<input type="text" data-k="P.year"></label>
+      <label class="f">Mínimo personal estatal (€)<input type="text" inputmode="decimal" data-num="1" data-k="P.minE"></label>
+      <label class="f">Mínimo personal Andalucía (€)<input type="text" inputmode="decimal" data-num="1" data-k="P.minA"></label>
+      <label class="f">Otros gastos deducibles (€)<input type="text" inputmode="decimal" data-num="1" data-k="P.otrosGastos"></label>
+      <label class="f">SMI anual (€)<input type="text" inputmode="decimal" data-num="1" data-k="P.smi"></label>
+      <label class="f">Deducción SMI máx. (€)<input type="text" inputmode="decimal" data-num="1" step="0.01" data-k="P.dedSmi"></label>
+      <label class="f">Límite deducción SMI (€)<input type="text" inputmode="decimal" data-num="1" step="0.01" data-k="P.dedSmiLim"></label>
+      <label class="f">Plan pensiones individual (€)<input type="text" inputmode="decimal" data-num="1" data-k="P.planInd"></label>
+      <label class="f">Plan de empleo empresa (€)<input type="text" inputmode="decimal" data-num="1" data-k="P.planEmp"></label>
+    </div>
+    <h3>Seguridad Social (trabajador)</h3>
+    <div class="grid">
+      <label class="f">Contingencias comunes %<input type="text" inputmode="decimal" data-num="1" step="0.01" data-k="P.ssCC"></label>
+      <label class="f">Desempleo indefinido %<input type="text" inputmode="decimal" data-num="1" step="0.01" data-k="P.ssDesI"></label>
+      <label class="f">Desempleo temporal %<input type="text" inputmode="decimal" data-num="1" step="0.01" data-k="P.ssDesT"></label>
+      <label class="f">Formación profesional %<input type="text" inputmode="decimal" data-num="1" step="0.01" data-k="P.ssFP"></label>
+      <label class="f">MEI %<input type="text" inputmode="decimal" data-num="1" step="0.01" data-k="P.ssMEI"></label>
+      <label class="f">Base mínima (€/mes)<input type="text" inputmode="decimal" data-num="1" step="0.01" data-k="P.baseMin"></label>
+      <label class="f">Base máxima (€/mes)<input type="text" inputmode="decimal" data-num="1" step="0.01" data-k="P.baseMax"></label>
+    </div>
+    <h3>Cobee: límites exentos</h3>
+    <div class="grid">
+      <label class="f">Ticket restaurante (€/día)<input type="text" inputmode="decimal" data-num="1" step="0.5" data-k="P.restDia"></label>
+      <label class="f">Transporte (€/año)<input type="text" inputmode="decimal" data-num="1" data-k="P.transp"></label>
+      <label class="f">Seguro médico (€/persona/año)<input type="text" inputmode="decimal" data-num="1" data-k="P.seguro"></label>
+    </div>
+    <h3>Tablas de Hacienda para valorar bienes</h3>
+    <label class="f">Norma de la que salen<input type="text" data-hac="fuente"></label>
+    <label class="f" style="margin-top:8px">Vehículos, motos y quads: % del valor por años de uso (1.º año, 2.º, 3.º… el último se aplica a partir de ahí)<input type="text" data-hac="veh"></label>
+    <div class="grid" style="margin-top:8px">
+      <label class="f">Ordenadores, móviles (%/año)<input type="text" inputmode="decimal" data-num="1" step="1" data-hac="amort.tec"></label>
+      <label class="f">Electrónica (%/año)<input type="text" inputmode="decimal" data-num="1" step="1" data-hac="amort.elec"></label>
+      <label class="f">Muebles (%/año)<input type="text" inputmode="decimal" data-num="1" step="1" data-hac="amort.hogar"></label>
+      <label class="f">Electrodomésticos y enseres (%/año)<input type="text" inputmode="decimal" data-num="1" step="1" data-hac="amort.enseres"></label>
+    </div>
+    <p class="note">Hacienda publica cada diciembre la orden de precios medios del año siguiente. Si cambia la tabla, actualízala aquí. La amortización sale del art. 12 de la Ley 27/2014 (coeficiente lineal máximo).</p>
+    <button class="btn sec" id="resetHac" style="margin-top:6px">Restablecer tablas de Hacienda</button>
+    <h3>Escalas (hasta € → tipo %)</h3>
+    <div id="escTbls" class="escgrid"></div>
+    <textarea data-k="P.escE" data-json="1" hidden aria-hidden="true"></textarea><textarea data-k="P.escA" data-json="1" hidden aria-hidden="true"></textarea>
+    <p class="note">Cada fila es un tramo: hasta qué importe se aplica ese tipo. El último tramo es «en adelante».</p>
+    <button class="btn sec" id="resetP" style="margin-top:10px">Restablecer las normas de este año</button>
+  </div>
+  <div class="card">
+    <h2>Escenarios de rentabilidad (% anual)</h2>
+    <table id="escTable"></table>
+    <button class="btn sec" id="resetEsc" style="margin-top:10px">Restablecer escenarios</button>
+    <ul class="note" style="padding-left:18px;margin-top:10px">
+      <li><b>Renta variable global</b>: la bolsa mundial ha dado un 6,6 % anual real desde 1900 (UBS Yearbook 2026). Para la próxima década, Vanguard prevé un 4-5 % en EE. UU. y un 5,6 % en el resto de países desarrollados. Base del 5 %.</li>
+      <li><b>Monetario</b>: sigue al tipo de depósito del BCE (2,25 % en julio de 2026), menos comisiones.</li>
+      <li><b>Private equity</b> (Apollo, EQT): Trade Republic anuncia un objetivo del 12 % no garantizado, con comisiones del 2,35-2,6 % más la de éxito. Uso un rango prudente.</li>
+      <li><b>P2P y cripto</b>: no hay una serie histórica fiable. Son supuestos con mucho riesgo, incluida la posibilidad de perder dinero de forma sostenida.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Copia de seguridad</h2>
+    <p class="note" style="margin-top:0">Tus datos se guardan solo en este navegador. Copia el código y pégalo en otro dispositivo para llevártelos.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
+      <button class="btn" id="copyData">Copiar mis datos</button>
+      <button class="btn sec" id="importData">Importar lo pegado</button>
+      <button class="btn sec" id="resetAll">Borrar todo</button>
+    </div>
+    <textarea id="dataBox" placeholder="Pega aquí tus datos para importarlos"></textarea>
+    <p class="note" id="dataMsg"></p>
+  </div>
+  <div class="card">
+    <h2>Fuentes</h2>
+    <ul class="sources">
+      <li>Ley 35/2006 del IRPF: art. 19 y 20 (gastos y reducción por rendimientos del trabajo), art. 42 (retribución en especie exenta), art. 51-52 (planes de pensiones), art. 63 (escala estatal), DA 61.ª (deducción SMI, redacción del RDL 5/2026)</li>
+      <li>Ley 5/2021 de Tributos Cedidos de Andalucía (escala art. 23, deducciones art. 10-11) y Ley 8/2025 del Presupuesto de Andalucía 2026</li>
+      <li><a href="https://guiafiscal.es/irpf/andalucia/">Guía Fiscal: IRPF en Andalucía 2026</a></li>
+      <li><a href="https://taxdown.es/irpf/tramos-tablas-andalucia">TaxDown: tramos del IRPF en Andalucía 2026</a></li>
+      <li><a href="https://loentiendo.com/bases-minimas-y-bases-maximas-de-cotizacion/">Bases y tipos de cotización 2026</a></li>
+      <li><a href="https://www.cuatrecasas.com/es/spain/laboral/art/claves-orden-cotizacion-2026">Cuatrecasas: claves de la Orden de cotización 2026</a></li>
+      <li><a href="https://www.ocu.org/dinero/trabajo-paro/noticias/smi-iprem">OCU: SMI y deducción en el IRPF 2026</a></li>
+      <li><a href="https://www.cegid.com/ib/es/glosario-empresarial/retribucion-flexible/">Cegid: límites de la retribución flexible</a></li>
+      <li><a href="https://baronseguros.com/retribucion-en-especie/">Retribución en especie 2026 (cotización a la Seguridad Social)</a></li>
+      <li><a href="https://taxdown.es/deduccion-comunidad/andalucia-renta/por-ejercicio-fisico-practica-deportiva">TaxDown: deducción andaluza por deporte</a></li>
+      <li><a href="https://interforoabogados.com/contenido-legal/deducciones-autonomicas-renta-andalucia-2026/">Deducciones autonómicas de Andalucía 2026 (alquiler, veterinario)</a></li>
+      <li><a href="https://guiafiscal.es/irpf/plan-de-pensiones-limite-aportacion-2026/">Guía Fiscal: límite del plan de pensiones 2026</a></li>
+      <li><a href="https://www.ubs.com/global/en/media/display-page-ndp/en-20260303-global-investment-returns-yearbook-2026.html">UBS Global Investment Returns Yearbook 2026</a></li>
+      <li><a href="https://www.finect.com/usuario/eduardogarcia/articulos/vanguard-preve-una-correccion-en-bolsa-a-medio-plazo-las-acciones-estan-caras">Vanguard: previsiones de rentabilidad a 10 años</a></li>
+      <li><a href="https://www.bde.es/f/webbe/GAP/Secciones/SalaPrensa/ComunicadosBCE/DecisionesPoliticaMonetaria/26/mps260723.pdf">BCE: decisiones de política monetaria (julio de 2026)</a></li>
+      <li><a href="https://www.rankia.com/blog/mejores-brokers/7073457-fondos-private-equity-trade-republic">Rankia: fondos de private equity de Trade Republic</a></li>
+      <li><a href="https://guiafiscal.es/actualidad/rebajas-irpf-2027-comunidades/">Guía Fiscal: rebajas del IRPF anunciadas para 2027</a></li>
+    </ul>
+    <p class="note">Es una estimación orientativa para un contribuyente sin hijos, en declaración individual y solo con rentas del trabajo. No sustituye al borrador de la Agencia Tributaria.</p>
+  </div>
+</section>
+</main>
+<div class="tip" id="tip"></div>
+
+<script src="shim.js?v=5"></script>
+<script src="fiscal.js?v=5"></script>
+<script src="app.js?v=5"></script>
+<script src="ella.js?v=5"></script>
+<script type="module" src="fb.js?v=5"></script>
+<div class="sheetbg" id="sheet" hidden><div class="sheet" role="dialog" aria-label="Apuntar">
+  <div class="shead"><b>Apuntar</b><button class="x" data-shclose="1" aria-label="Cerrar">×</button></div>
+  <div class="seg shtipo"><button data-sht="gasto">Gasto</button><button data-sht="cobee">Cobee</button><button data-sht="ingreso">Ingreso</button><button data-sht="red">Redondeo</button><button data-sht="tras">Traspaso</button></div>
+  <div id="shBody"></div>
+  <p class="note" id="shMsg" style="margin:6px 0 0"></p>
+  <button class="shdoc" data-impopen="1">¿Tienes un extracto? Súbelo y lo apunto todo</button>
+  <div class="shfoot"><button class="btn" data-shsave="1">Guardar</button></div>
+</div></div>
+<div class="sheetbg" id="repDlg" hidden><div class="sheet repsheet" role="dialog" aria-label="Repaso del mes">
+  <div class="shead"><b id="repTit">Repaso del mes</b><button class="x" data-repclose="1" aria-label="Cerrar">×</button></div>
+  <div class="repdots" id="repDots"></div>
+  <div id="repBody"></div>
+  <div class="shfoot repfoot" id="repFoot"></div>
+</div></div>
+<div class="sheetbg" id="impDlg" hidden><div class="sheet impsheet" role="dialog" aria-label="Importar documento">
+  <div class="shead"><b>Revisar movimientos</b><button class="x" data-impclose="1" aria-label="Cerrar">×</button></div>
+  <div id="impBody"></div>
+  <button class="btn" id="impGo" style="width:100%;margin-top:12px" hidden>Añadir</button>
+</div></div>
+<div class="sheetbg" id="declDlg" hidden><div class="sheet impsheet" role="dialog" aria-label="Documento fiscal">
+  <div class="shead"><b>Datos del documento</b><button class="x" data-declclose="1" aria-label="Cerrar">×</button></div>
+  <div id="declDlgBody"></div>
+  <button class="btn" id="declGo" style="width:100%;margin-top:12px" hidden>Añadir</button>
+</div></div>
+<div class="sheetbg" id="parSheet" hidden><div class="sheet" role="dialog" aria-label="Resumen para tu pareja">
+  <div class="shead"><b>Resumen para tu pareja</b><button class="x" data-parclose="1" aria-label="Cerrar">×</button></div>
+  <pre id="parTxt" class="partxt"></pre>
+  <div class="parbtns"><button class="btn" id="parCopy">Copiar texto</button><button class="btn sec" id="parImg">Descargar imagen</button></div>
+  <p class="note" id="parMsg" style="margin:8px 0 0"></p>
+</div></div>
+<div class="toast" id="toast" hidden></div>
+<datalist id="catSug"></datalist>
 </body>
 </html>
