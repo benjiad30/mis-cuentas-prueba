@@ -374,7 +374,7 @@ function renderMes() {
   const lbl = act || fut ? 'Te queda para gastar' : (k.queda < 0 ? 'Te faltó' : 'Te sobró');
 
   $('#t-mes').innerHTML = `
-    <div class="card hero">
+    <div class="card hero ${k.queda < 0 ? 'ko' : ''}">
       <div class="lbl">${lbl}</div>
       <div class="big num ${k.queda < 0 ? 'neg' : ''}">${eur(act || fut ? k.queda : Math.abs(k.queda))}</div>
       <p class="hint">${hint}</p>
@@ -482,7 +482,7 @@ function renderCuentas() {
   const inv = accs.filter(x => x.a.tipo === 'inversion').reduce((t, x) => t + x.s, 0);
   const prox = proximos(31);
   sec.innerHTML = `
-    <div class="card hero">
+    <div class="card hero ${total < 0 ? 'ko' : ''}">
       <div class="lbl">Tu patrimonio</div>
       <div class="big num ${total < 0 ? 'neg' : ''}">${eur(total)}</div>
       <p class="hint">${inv ? `En cuentas ${eur0(total - inv)} · Invertido ${eur0(inv)}` : 'Todo lo que tienes en tus cuentas'}</p>
@@ -506,7 +506,7 @@ function renderCuentas() {
       <button class="lnk addrow" type="button" id="accNew">+ Añadir cuenta</button>
     </div>
     <div class="card"><h2>Próximos automáticos</h2>
-      ${prox.length ? prox.map(p => `<div class="kv"><span>${fechaCorta(p.f)} · ${esc(p.n)}</span><span class="num ${p.tipo === 'n' ? 'pos' : ''}">${p.tipo === 'n' ? '+' : p.tipo === 't' ? '' : '−'}${eur(p.val)}</span></div>`).join('')
+      ${prox.length ? prox.map(p => `<div class="kv"><span>${fechaCorta(p.f)} · ${esc(p.n)}${p.tipo === 't' ? ' → ' + esc(cuNom(p.a)) : ''}</span><span class="num ${p.tipo === 'n' ? 'pos' : ''}">${p.tipo === 'n' ? '+' : p.tipo === 't' ? '' : '−'}${eur(p.val)}</span></div>`).join('')
         : '<p class="empty">No hay nada programado. En «Mi plan», pon el día de cobro y el día de cada recibo y aportación.</p>'}
       ${prox.length ? '<p class="note">Se apuntan solos el día que toca. Si alguno no se cobra, bórralo en «Gastos». Se cambian en «Mi plan».</p>' : ''}
     </div>`;
