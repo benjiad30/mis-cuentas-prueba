@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mis cuentas</title>
+<meta name="theme-color" content="#f4f3f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mis cuentas">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="boot" class="boot">Cargando…</div>
+
+<div id="auth" class="center" hidden>
+  <div class="card authc">
+    <div class="logo">€</div>
+    <h1>Mis cuentas</h1>
+    <p class="sub">Entra con tu email para tener tus datos en el móvil y en el ordenador.</p>
+    <form id="authF" novalidate>
+      <label class="f">Email<input id="aEmail" type="email" autocomplete="email" required></label>
+      <label class="f">Contraseña<input id="aPass" type="password" autocomplete="current-password" minlength="6" required></label>
+      <p id="aMsg" class="msg" hidden></p>
+      <button class="btn pri wide" id="aGo" type="submit">Entrar</button>
+    </form>
+    <div class="authl">
+      <button class="lnk" id="aMode" type="button">¿Primera vez? Crear cuenta</button>
+      <button class="lnk" id="aForgot" type="button">He olvidado la contraseña</button>
+    </div>
+  </div>
+</div>
+
+<div id="wiz" class="center" hidden></div>
+
+<div id="app" hidden>
+  <header>
+    <div class="hwrap">
+      <div class="top">
+        <div>
+          <h1 id="hola">Mis cuentas</h1>
+          <p class="sub"><span id="sync" class="sync"></span></p>
+        </div>
+        <div class="mnav">
+          <button class="ib" id="mPrev" aria-label="Mes anterior">‹</button>
+          <span id="mLbl"></span>
+          <button class="ib" id="mNext" aria-label="Mes siguiente">›</button>
+        </div>
+      </div>
+      <nav>
+        <button data-t="mes" class="on">Este mes</button>
+        <button data-t="gastos">Gastos</button>
+        <button data-t="plan">Mi plan</button>
+        <button data-t="ajustes">Ajustes</button>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section id="t-mes" class="on"></section>
+    <section id="t-gastos"></section>
+    <section id="t-plan"></section>
+    <section id="t-ajustes"></section>
+  </main>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
